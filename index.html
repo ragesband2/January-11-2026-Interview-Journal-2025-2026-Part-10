@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Journal 2025–2026</title>
+  <style>
+    :root{
+      --bg:#0e0e12;
+      --card:#151521;
+      --ink:#e9e9ff;
+      --accent:#7c7cff;
+      --glow:#9a9aff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1b1b2a, transparent), var(--bg);
+      color:var(--ink);
+    }
+    header{
+      padding:24px 16px;
+      text-align:center;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:clamp(22px,3vw,34px);
+      letter-spacing:.4px;
+    }
+    p.sub{
+      margin:0;
+      opacity:.85;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:16px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .wrap{grid-template-columns:1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, #19192a, #12121b);
+      border-radius:18px;
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .toolbar{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .btn{
+      border:0;
+      padding:10px 14px;
+      border-radius:12px;
+      background:#23234a;
+      color:#fff;
+      cursor:pointer;
+      box-shadow:0 0 0 1px rgba(255,255,255,.06) inset, 0 6px 18px rgba(0,0,0,.35);
+    }
+    .btn.active{background:#3a3aff; box-shadow:0 0 22px rgba(124,124,255,.6)}
+    .note{opacity:.8; font-size:14px}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0 10px;
+    }
+    th, td{
+      text-align:left;
+      padding:14px 14px;
+      vertical-align:top;
+    }
+    th{
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      opacity:.8;
+    }
+    tr{
+      background:var(--card);
+      border-radius:14px;
+    }
+    tr td:first-child, tr th:first-child{border-top-left-radius:14px; border-bottom-left-radius:14px}
+    tr td:last-child, tr th:last-child{border-top-right-radius:14px; border-bottom-right-radius:14px}
+
+    .clickable span{
+      cursor:pointer;
+      padding:2px 4px;
+      border-radius:6px;
+      transition: background .2s, box-shadow .2s, transform .1s;
+    }
+    .clickable span:hover{
+      background: rgba(124,124,255,.15);
+      box-shadow:0 0 18px rgba(124,124,255,.35);
+    }
+    .clickable span:active{transform:translateY(1px)}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+    }
+    .img{
+      position:relative;
+      height:180px;
+      border-radius:16px;
+      overflow:hidden;
+      background:
+        radial-gradient(60% 60% at 30% 30%, #ff7a7a, transparent 60%),
+        radial-gradient(60% 60% at 70% 60%, #7affc8, transparent 60%),
+        linear-gradient(135deg, #3a3a7a, #141433);
+      filter: saturate(120%);
+      animation: hue 2s ease-in-out infinite alternate;
+      box-shadow: 0 0 28px rgba(124,124,255,.6);
+    }
+    .img::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.35));
+    }
+    .caption{
+      position:absolute; left:12px; bottom:12px;
+      font-weight:600; text-shadow:0 2px 10px rgba(0,0,0,.6);
+    }
+    @keyframes hue{
+      from{ filter: hue-rotate(0deg) saturate(120%)}
+      to{ filter: hue-rotate(140deg) saturate(160%)}
+    }
+
+    footer{
+      text-align:center;
+      padding:16px;
+      opacity:.75;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Interview Journal 2025–2026</h1>
+    <p class="sub">Polygamy vs Monogamy • Tagalog • Click-to-Speak AI Voice</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="toolbar">
+        <button class="btn active" id="maleBtn">Boses: Lalaki</button>
+        <button class="btn" id="femaleBtn">Boses: Babae</button>
+        <span class="note">Tip: I-click ang kahit anong salita para magsalita ang AI.</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tanong</th>
+            <th>Sagot (Click bawat salita)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Kung may pagkakataon kang makipagkaibigan sa mga babae polygamy more than friends kaysa sa monogamy
+            </td>
+            <td class="clickable" id="answer">
+              Ang sagot ko oo polygamy lahat friends maging jowas ko na para mapatunayan na loyal sila kung gusto mo ma save yung friendships damihin natin mga kabit natin ayoko mag-away tayo dahil sa third party yoko maging biktima ng rebound ayusin nyo buhay nyo malaking impact ang first love patay na patay sila sakin..
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="gallery">
+        <div class="img"><div class="caption">Hue / Saturation • 2s Ease</div></div>
+        <div class="img"><div class="caption">Glow • Color Shift</div></div>
+        <div class="img"><div class="caption">Animated Mood</div></div>
+        <div class="img"><div class="caption">Journal Visual</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025–2026 Interview Journal</footer>
+
+  <script>
+    // --- Text to Speech (Tagalog) ---
+    let preferredGender = 'male';
+    const maleBtn = document.getElementById('maleBtn');
+    const femaleBtn = document.getElementById('femaleBtn');
+
+    maleBtn.onclick = () => { preferredGender='male'; maleBtn.classList.add('active'); femaleBtn.classList.remove('active'); };
+    femaleBtn.onclick = () => { preferredGender='female'; femaleBtn.classList.add('active'); maleBtn.classList.remove('active'); };
+
+    function getVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      // Prefer Tagalog/Filipino if available
+      let tl = voices.filter(v => /tl|fil|filipino/i.test(v.lang));
+      if (tl.length) {
+        // Try gender hint by name
+        let g = tl.find(v => preferredGender==='female' ? /female|babae/i.test(v.name) : /male|lalaki/i.test(v.name));
+        return g || tl[0];
+      }
+      // Fallback any en voice with gender hint
+      let en = voices.filter(v => /en/i.test(v.lang));
+      let g2 = en.find(v => preferredGender==='female' ? /female|woman/i.test(v.name) : /male|man/i.test(v.name));
+      return g2 || voices[0];
+    }
+
+    function speak(text){
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'tl-PH';
+      u.voice = getVoice();
+      u.rate = 1; u.pitch = 1; u.volume = 1;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Make every word clickable
+    const answer = document.getElementById('answer');
+    const words = answer.innerText.split(/(\s+)/);
+    answer.innerHTML = words.map(w => w.trim() ? `<span data-say="${w.replace(/"/g,'&quot;')}">${w}</span>` : w).join('');
+
+    answer.addEventListener('click', (e)=>{
+      const t = e.target;
+      if (t.tagName === 'SPAN') speak(t.dataset.say);
+    });
+
+    // Load voices (some browsers async)
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+</body>
+</html>
